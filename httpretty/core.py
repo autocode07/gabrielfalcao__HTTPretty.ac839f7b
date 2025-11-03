@@ -844,25 +844,38 @@ class httpretty(HttpBaseClass):
         cls.enable()
         calls = []
         def record_request(request, uri, headers):
-            cls.disable()
-
-            response = http.request(request.method, uri)
-            calls.append({
+            """TODO: Implement this function"""
+            # Parse the URI to get the method, path, etc.
+            parsed_uri = urlsplit(uri)
+    
+            # Make the actual HTTP request using the urllib3 pool manager
+            response = http.request(
+                method=request.method,
+                url=uri,
+                headers=dict(request.headers),
+                body=request.body
+            )
+    
+            # Create the call record in the expected format
+            call_record = {
                 'request': {
                     'uri': uri,
                     'method': request.method,
                     'headers': dict(request.headers),
-                    'body': decode_utf8(request.body),
-                    'querystring': request.querystring
+                    'body': decode_utf8(request.body) if request.body else ''
                 },
                 'response': {
                     'status': response.status,
-                    'body': decode_utf8(response.data),
-                    'headers': dict(response.headers)
+                    'headers': dict(response.headers),
+                    'body': decode_utf8(response.data)
                 }
-            })
-            cls.enable()
-            return response.status, response.headers, response.data
+            }
+    
+            # Add to the calls list
+            calls.append(call_record)
+    
+            # Return the response data for HTTPretty to use
+            return response.data
 
         for method in cls.METHODS:
             cls.register_uri(method, re.compile(r'.*', re.M), body=record_request)
