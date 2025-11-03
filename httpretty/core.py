@@ -823,12 +823,13 @@ class httpretty(HttpBaseClass):
     allow_net_connect = True
 
     @classmethod
+    @classmethod
     def match_uriinfo(cls, info):
-        for matcher, value in cls._entries.items():
+        """Find a URI matcher that matches the given URIInfo and return the matcher and its entries"""
+        for matcher in cls._entries:
             if matcher.matches(info):
-                return (matcher, info)
-
-        return (None, [])
+                return matcher, cls._entries[matcher]
+        return None, []
 
     @classmethod
     @contextlib.contextmanager
