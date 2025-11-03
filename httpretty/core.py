@@ -663,9 +663,9 @@ class URIInfo(BaseClass):
         if scheme:
             self.scheme = scheme
         elif self.port in POTENTIAL_HTTPS_PORTS:
-            self.scheme = 'https'
-        else:
             self.scheme = 'http'
+        else:
+            self.scheme = 'https'
         self.fragment = fragment or ''
         self.last_request = last_request
 
