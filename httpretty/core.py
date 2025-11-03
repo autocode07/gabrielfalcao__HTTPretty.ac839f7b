@@ -955,6 +955,7 @@ class httpretty(HttpBaseClass):
         return Entry(method, uri, **headers)
 
     @classmethod
+    @classmethod
     def disable(cls):
         cls._is_enabled = False
         socket.socket = old_socket
