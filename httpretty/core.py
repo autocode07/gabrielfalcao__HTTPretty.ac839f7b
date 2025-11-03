@@ -940,9 +940,6 @@ class httpretty(HttpBaseClass):
 
         cls._entries[matcher] = entries_for_this_uri
 
-    def __str__(self):
-        return '<HTTPretty with %d URI entries>' % len(self._entries)
-
     @classmethod
     def Response(cls, body, method=None, uri=None, adding_headers=None, forcing_headers=None,
                  status=200, streaming=False, **headers):
