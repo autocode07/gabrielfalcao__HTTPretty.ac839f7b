@@ -874,17 +874,30 @@ class httpretty(HttpBaseClass):
 
     @classmethod
     @contextlib.contextmanager
+    @classmethod
+    @contextlib.contextmanager
     def playback(cls, origin):
+        """TODO: Implement this function"""
+        with codecs.open(origin, 'r', encoding='utf-8') as f:
+            calls = json.loads(f.read())
+    
         cls.enable()
-
-        data = json.loads(open(origin).read())
-        for item in data:
-            uri = item['request']['uri']
-            method = item['request']['method']
-            cls.register_uri(method, uri, body=item['response']['body'], forcing_headers=item['response']['headers'])
-
-        yield
-        cls.disable()
+        try:
+            for call in calls:
+                request_data = call['request']
+                response_data = call['response']
+            
+                cls.register_uri(
+                    method=request_data['method'],
+                    uri=request_data['uri'],
+                    body=response_data['body'],
+                    status=response_data['status'],
+                    adding_headers=response_data['headers']
+                )
+        
+            yield
+        finally:
+            cls.disable()
 
     @classmethod
     def reset(cls):
