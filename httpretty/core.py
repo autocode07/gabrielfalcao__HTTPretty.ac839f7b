@@ -684,17 +684,17 @@ class URIInfo(BaseClass):
         return hash(text_type(self))
 
     def __eq__(self, other):
-        self_tuple = (
-            self.port,
-            decode_utf8(self.hostname.lower()),
-            url_fix(decode_utf8(self.path)),
-        )
-        other_tuple = (
-            other.port,
-            decode_utf8(other.hostname.lower()),
-            url_fix(decode_utf8(other.path)),
-        )
-        return self_tuple == other_tuple
+        if not isinstance(other, URIInfo):
+            return False
+    
+        return (self.scheme == other.scheme and
+                self.hostname == other.hostname and
+                self.port == other.port and
+                self.path == other.path and
+                self.query == other.query and
+                self.fragment == other.fragment and
+                self.username == other.username and
+                self.password == other.password)
 
     def full_url(self, use_querystring=True):
         credentials = ""
