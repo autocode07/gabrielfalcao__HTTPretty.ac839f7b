@@ -356,7 +356,6 @@ class fakesock(object):
                 try:
                     received = self.truesock.recv(self._bufsize)
                     self.fd.write(received)
-                    should_continue = len(received) > 0
 
                 except socket.error as e:
                     if e.errno == EAGAIN:
