@@ -1031,7 +1031,21 @@ class httpretty(HttpBaseClass):
 
 
 def httprettified(test):
-    "A decorator tests that use HTTPretty"
+    return decorate_callable(test)
+
+    if isinstance(test, ClassTypes):
+        return decorate_class(test)
+
+    def decorate_callable(test):
+        return wrapper
+        @functools.wraps(test)
+        def wrapper(*args, **kw):
+            httpretty.reset()
+            httpretty.enable()
+            try:
+                return test(*args, **kw)
+            finally:
+                httpretty.disable()
     def decorate_class(klass):
         for attr in dir(klass):
             if not attr.startswith('test_'):
@@ -1043,18 +1057,4 @@ def httprettified(test):
 
             setattr(klass, attr, decorate_callable(attr_value))
         return klass
-
-    def decorate_callable(test):
-        @functools.wraps(test)
-        def wrapper(*args, **kw):
-            httpretty.reset()
-            httpretty.enable()
-            try:
-                return test(*args, **kw)
-            finally:
-                httpretty.disable()
-        return wrapper
-
-    if isinstance(test, ClassTypes):
-        return decorate_class(test)
-    return decorate_callable(test)
+    "A decorator tests that use HTTPretty"
