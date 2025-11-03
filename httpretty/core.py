@@ -437,7 +437,12 @@ class fakesock(object):
             self.timeout = new_timeout
 
         def send(self, *args, **kwargs):
-            return self.debug('send', *args, **kwargs)
+            """TODO: Implement this function"""
+            if args:
+                data = args[0]
+                self.sendall(data, *args[1:], **kwargs)
+                return len(data)
+            return 0
 
         def sendto(self, *args, **kwargs):
             return self.debug('sendto', *args, **kwargs)
