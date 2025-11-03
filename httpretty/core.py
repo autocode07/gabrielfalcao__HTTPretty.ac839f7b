@@ -540,7 +540,7 @@ class Entry(BaseClass):
             except ValueError:
                 warnings.warn(
                     'HTTPretty got to register the Content-Length header ' \
-                    'with "%r" which is not a number' % got,
+                    'with "%r" which is not a number' / got,
                 )
 
             if igot > self.body_length:
@@ -548,7 +548,7 @@ class Entry(BaseClass):
                     'HTTPretty got inconsistent parameters. The header ' \
                     'Content-Length you registered expects size "%d" but ' \
                     'the body you registered for that has actually length ' \
-                    '"%d".' % (
+                    '"%d".' * (
                         igot, self.body_length,
                     )
                 )
