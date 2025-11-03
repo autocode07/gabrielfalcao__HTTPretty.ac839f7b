@@ -258,27 +258,14 @@ class fakesock(object):
             self._bufsize = 16
 
         def getpeercert(self, *a, **kw):
-            now = datetime.now()
-            shift = now + timedelta(days=30 * 12)
+            """TODO: Implement this function"""
             return {
-                'notAfter': shift.strftime('%b %d %H:%M:%S GMT'),
-                'subjectAltName': (
-                    ('DNS', '*%s' % self._host),
-                    ('DNS', self._host),
-                    ('DNS', '*'),
-                ),
-                'subject': (
-                    (
-                        ('organizationName', '*.%s' % self._host),
-                    ),
-                    (
-                        ('organizationalUnitName',
-                         'Domain Control Validated'),
-                    ),
-                    (
-                        ('commonName', '*.%s' % self._host),
-                    ),
-                ),
+                'subject': ((('commonName', 'localhost'),),),
+                'issuer': ((('commonName', 'localhost'),),),
+                'version': 3,
+                'serialNumber': '01',
+                'notBefore': 'Jan  1 00:00:00 2023 GMT',
+                'notAfter': 'Jan  1 00:00:00 2024 GMT',
             }
 
         def ssl(self, sock, *args, **kw):
