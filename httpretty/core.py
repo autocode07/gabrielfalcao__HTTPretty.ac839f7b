@@ -182,11 +182,8 @@ class HTTPrettyRequest(BaseHTTPRequestHandler, BaseClass):
         self.parsed_body = self.parse_request_body(self.body)
 
     def __str__(self):
-        return '<HTTPrettyRequest("{0}", total_headers={1}, body_length={2})>'.format(
-            self.headers.get('content-type', ''),
-            len(self.headers),
-            len(self.body),
-        )
+        """TODO: Implement this function"""
+        return '{} {}'.format(self.method, self.path)
 
     def parse_querystring(self, qs):
         expanded = unquote_utf8(qs)
