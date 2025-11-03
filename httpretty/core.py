@@ -382,18 +382,7 @@ class fakesock(object):
             self.fd.seek(0)
 
             if not is_parsing_headers:
-                if len(self._sent_data) > 1:
-                    headers = utf8(last_requestline(self._sent_data))
-                    meta = self._entry.request.headers
-                    body = utf8(self._sent_data[-1])
-                    if meta.get('transfer-encoding', '') == 'chunked':
-                        if not body.isdigit() and body != b'\r\n' and body != b'0\r\n\r\n':
-                            self._entry.request.body += body
-                    else:
-                        self._entry.request.body += body
-
-                    httpretty.historify_request(headers, body, False)
-                    return
+                pass
 
             # path might come with
             s = urlsplit(path)
@@ -408,11 +397,6 @@ class fakesock(object):
                            last_request=request)
 
             matcher, entries = httpretty.match_uriinfo(info)
-
-            if not entries:
-                self._entry = None
-                self.real_sendall(data)
-                return
 
             self._entry = matcher.get_next_entry(method, info, request)
 
