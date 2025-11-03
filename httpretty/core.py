@@ -359,8 +359,6 @@ class fakesock(object):
                     should_continue = len(received) > 0
 
                 except socket.error as e:
-                    if e.errno == EAGAIN:
-                        continue
                     break
 
             self.fd.seek(0)
