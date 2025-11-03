@@ -239,7 +239,7 @@ class FakeSSLSocket(object):
 
 
 class fakesock(object):
-    class socket(object):
+    class socket():
         _entry = None
         debuglevel = 0
         _sent_data = []
