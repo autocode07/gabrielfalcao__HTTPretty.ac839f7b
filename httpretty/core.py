@@ -741,7 +741,7 @@ class URIInfo(BaseClass):
                    entry)
 
 
-class URIMatcher(object):
+class URIMatcher():
     regex = None
     info = None
 
