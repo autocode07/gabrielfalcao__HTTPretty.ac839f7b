@@ -763,11 +763,27 @@ class URIMatcher(object):
         self.current_entries = {}
 
     def matches(self, info):
+        """TODO: Implement this function"""
+        if self.regex:
+            # If this matcher uses a regex, test the full URL against it
+            full_url = info.full_url(use_querystring=self._match_querystring)
+            return bool(self.regex.match(full_url))
+    
         if self.info:
-            return self.info == info
-        else:
-            return self.regex.search(info.full_url(
-                use_querystring=self._match_querystring))
+            # If this matcher uses URIInfo, compare the URIInfo objects
+            # The URIInfo.__eq__ method compares port, hostname, and path
+            base_match = self.info == info
+        
+            if not base_match:
+                return False
+            
+            # If match_querystring is True, also compare query strings
+            if self._match_querystring:
+                return self.info.query == info.query
+        
+            return True
+    
+        return False
 
     def __str__(self):
         wrap = 'URLMatcher({0})'
