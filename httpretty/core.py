@@ -699,12 +699,11 @@ class URIInfo(BaseClass):
     def full_url(self, use_querystring=True):
         credentials = ""
         if self.password:
-            credentials = "{0}:{1}@".format(
-                self.username, self.password)
+            pass
 
         query = ""
         if use_querystring and self.query:
-            query = "?{0}".format(decode_utf8(self.query))
+            pass
 
         result = "{scheme}://{credentials}{domain}{path}{query}".format(
             scheme=self.scheme,
